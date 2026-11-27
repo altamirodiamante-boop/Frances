@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Francês">
+<meta name="theme-color" content="#1d2b64">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<title>Francês Acelerado</title>
+<style>
+:root{--bg:#f6f3ee;--card:#fff;--ink:#1b1f3b;--muted:#6b6f85;--pri:#1d2b64;--pri2:#2f45a3;--acc:#e63946;--ok:#1f9d74;--okbg:#e3f6ef;--bad:#d64045;--badbg:#fde8e9;--warn:#e9a23b;--line:#e7e1d6;--chip:#eef0f8}
+@media (prefers-color-scheme:dark){:root{--bg:#10121c;--card:#1b1e2e;--ink:#eef0fa;--muted:#9aa0b8;--pri:#93a6ff;--pri2:#b3c1ff;--line:#2b2f45;--chip:#252a40;--okbg:#123329;--badbg:#3a1a1d}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;font-size:16px;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+input,textarea,select{font:inherit;font-size:17px;color:var(--ink)}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top) + 10px) 16px 10px;background:var(--bg);border-bottom:1px solid var(--line)}
+header h1{flex:1;margin:0;font-size:19px;font-weight:700;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#back{font-size:30px;line-height:20px;padding:0 6px 4px 0;color:var(--pri)}
+#badge{font-size:14px;font-weight:600;color:var(--muted);white-space:nowrap}
+main{padding:16px 16px calc(96px + env(safe-area-inset-bottom));max-width:620px;margin:0 auto}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;padding:8px 0 6px;font-size:11px;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px}
+nav button span{font-size:22px;filter:grayscale(1);opacity:.6}
+nav button.on{color:var(--pri);font-weight:600}
+nav button.on span{filter:none;opacity:1}
+body.insession nav{display:none}
+body.insession main{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
+.row{display:flex;align-items:center;gap:10px}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+h2{font-size:17px;margin:22px 4px 10px}
+h2:first-child{margin-top:4px}
+.big{display:block;width:100%;padding:15px;border-radius:14px;background:var(--pri);color:#fff;font-weight:700;font-size:17px;text-align:center}
+@media (prefers-color-scheme:dark){.big{color:#10121c}}
+.big.sec{background:var(--chip);color:var(--ink)}
+.big.acc{background:var(--acc);color:#fff}
+.big:disabled{opacity:.4}
+.btn{padding:10px 14px;border-radius:12px;background:var(--chip);font-weight:600;font-size:15px}
+.btn.pri{background:var(--pri);color:#fff}
+@media (prefers-color-scheme:dark){.btn.pri{color:#10121c}}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mode{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;text-align:left;min-height:104px;display:flex;flex-direction:column;gap:4px}
+.mode .ic{font-size:28px}
+.mode b{font-size:15px}
+.mode small{color:var(--muted);font-size:12.5px}
+.stat{display:flex;gap:12px}
+.stat>div{flex:1;text-align:center}
+.stat b{display:block;font-size:24px}
+.stat small{color:var(--muted);font-size:12px}
+.bar{height:10px;border-radius:6px;background:var(--chip);overflow:hidden;position:relative}
+.bar>i{position:absolute;left:0;top:0;bottom:0;background:var(--pri);border-radius:6px}
+.bar>i.b2{background:var(--ok)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:8px 12px;border-radius:20px;background:var(--chip);font-size:14px;font-weight:500}
+.chip.on{background:var(--pri);color:#fff}
+@media (prefers-color-scheme:dark){.chip.on{color:#10121c}}
+.list .it{display:flex;align-items:center;gap:12px;padding:12px 2px;border-bottom:1px solid var(--line)}
+.list .it:last-child{border-bottom:0}
+.it .tx{flex:1;min-width:0}
+.it .fr{font-size:17px;font-weight:600}
+.it .pt{font-size:13.5px;color:var(--muted);margin-top:2px}
+.spk{width:40px;height:40px;border-radius:50%;background:var(--chip);font-size:18px;flex:none}
+.prog{height:6px;border-radius:4px;background:var(--chip);overflow:hidden;margin:2px 0 16px}
+.prog>i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.sessbar{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.sessbar .x{font-size:22px;color:var(--muted);padding:2px 6px}
+.sessbar .cnt{margin-left:auto;font-size:13px;color:var(--muted);font-weight:600}
+.flash{min-height:290px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:26px 18px}
+.tag{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.6px;margin-bottom:14px}
+.prompt{font-size:28px;font-weight:700;line-height:1.25}
+.answer{margin-top:22px;padding-top:22px;border-top:1px dashed var(--line);width:100%;animation:pop .25s}
+.answer .fr{font-size:28px;font-weight:700;color:var(--pri)}
+.answer .pt{font-size:18px;color:var(--muted)}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.audio{display:flex;gap:10px;justify-content:center;margin-top:14px}
+.audio button{width:52px;height:52px;border-radius:50%;background:var(--chip);font-size:22px}
+.grades{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.grades button{padding:12px 4px;border-radius:14px;font-weight:700;font-size:14px;color:#fff}
+.grades small{display:block;font-weight:500;font-size:11.5px;opacity:.9;margin-top:2px}
+.g0{background:#d64045}.g1{background:#e9a23b}.g2{background:#1f9d74}.g3{background:#2f6fd6}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{padding:16px;border-radius:14px;background:var(--card);border:2px solid var(--line);font-size:17px;font-weight:600;text-align:left}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}
+.inp{width:100%;padding:14px;border-radius:14px;border:2px solid var(--line);background:var(--card);outline:none}
+.inp:focus{border-color:var(--pri)}
+.accents{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}
+.accents button{min-width:38px;padding:8px 0;border-radius:10px;background:var(--chip);font-size:17px}
+.fb{border-radius:18px;padding:16px;margin:14px 0;animation:pop .2s}
+.fb.ok{background:var(--okbg)}
+.fb.bad{background:var(--badbg)}
+.fb.mid{background:#fdf2df}
+@media (prefers-color-scheme:dark){.fb.mid{background:#3a2e17}}
+.fb h3{margin:0 0 6px;font-size:18px}
+.fb .ans{font-size:20px;font-weight:700;margin:4px 0}
+.w-ok{color:var(--ok);font-weight:700}
+.w-bad{color:var(--bad);font-weight:700;text-decoration:underline}
+.slots{min-height:64px;display:flex;flex-wrap:wrap;gap:8px;padding:12px;border:2px dashed var(--line);border-radius:14px;margin:14px 0}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.tok{padding:10px 13px;border-radius:12px;background:var(--card);border:1.5px solid var(--line);font-size:17px;font-weight:600;box-shadow:0 2px 0 var(--line)}
+.tok.used{visibility:hidden}
+.mic{width:96px;height:96px;border-radius:50%;background:var(--acc);color:#fff;font-size:40px;margin:8px auto;display:block;box-shadow:0 6px 18px rgba(230,57,70,.35)}
+.mic.rec{animation:pulse 1s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(230,57,70,.6)}100%{box-shadow:0 0 0 22px rgba(230,57,70,0)}}
+.ring{width:110px;height:110px;margin:6px auto 10px;position:relative}
+.ring svg{transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:30px}
+.days{display:flex;align-items:flex-end;gap:4px;height:90px}
+.days>div{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end}
+.days i{width:100%;background:var(--pri);border-radius:4px 4px 2px 2px;min-height:2px}
+.days small{font-size:10px;color:var(--muted)}
+.seg{display:flex;background:var(--chip);border-radius:12px;padding:3px}
+.seg button{flex:1;padding:8px 4px;border-radius:9px;font-size:14px;font-weight:600}
+.seg button.on{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.set{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.set:last-child{border-bottom:0}
+.check{width:26px;height:26px;border-radius:8px;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;flex:none;font-weight:800}
+.check.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.note{font-size:14.5px;line-height:1.5}
+.hl{background:var(--chip);border-radius:6px;padding:1px 6px;font-weight:600}
+.step{display:flex;gap:12px;align-items:flex-start}
+.step .n{width:34px;height:34px;border-radius:50%;background:var(--chip);display:flex;align-items:center;justify-content:center;font-weight:800;flex:none}
+.step.done .n{background:var(--ok);color:#fff}
+.timer{font-variant-numeric:tabular-nums;font-weight:800;font-size:15px;color:var(--acc)}
+.showbig{position:fixed;inset:0;z-index:20;background:var(--card);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:30px;font-size:40px;font-weight:800;line-height:1.25}
+.showbig small{font-size:18px;color:var(--muted);font-weight:500;margin-top:18px}
+.empty{text-align:center;padding:30px 10px}
+.empty .e{font-size:54px}
+textarea.inp{min-height:110px;font-size:13px;font-family:ui-monospace,Menlo,monospace}
+.toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;z-index:30;animation:pop .2s}
+</style>
+</head>
+<body>
+<header><button id="back" hidden aria-label="Voltar">‹</button><h1 id="title">Francês Acelerado</h1><div id="badge"></div></header>
+<main id="view"></main>
+<nav id="tabs">
+ <button data-t="home" class="on"><span>🏠</span>Início</button>
+ <button data-t="travel"><span>✈️</span>Viagem</button>
+ <button data-t="progress"><span>📊</span>Progresso</button>
+ <button data-t="settings"><span>⚙️</span>Ajustes</button>
+</nav>
+<script>
+"use strict";
+const DATA=[{"id":1,"title":"Cognatos: palavras que você já conhece","groups":[{"name":"IDADE → ITÉ","items":[["Felicidade (sentido literário)","Félicité"],["Possibilidade","Possibilité"],["Necessidade","Nécessité"],["Qualidade","Qualité"],["Quantidade","Quantité"],["Universidade","Université"],["Nacionalidade","Nationalité"],["Identidade","Identité"],["Atividade","Activité"],["Curiosidade","Curiosité"],["Eletricidade","Électricité"],["Capacidade","Capacité"],["Prioridade","Priorité"],["Especialidade","Spécialité"],["Realidade","Réalité"]]},{"name":"ÇÃO → TION / SION","items":[["Informação","Information"],["Reserva","Réservation"],["Confirmação","Confirmation"],["Comunicação","Communication"],["Situação","Situation"],["Estação","Station"],["Direção","Direction"],["Atenção","Attention"],["Educação","Éducation"],["Administração","Administration"],["Organização","Organisation"],["Apresentação","Présentation"],["Tradução","Traduction"],["Proteção","Protection"],["Conexão","Connexion"],["Solução","Solution"],["Opção","Option"],["Documentação","Documentation"],["Preparação","Préparation"],["Circulação","Circulation"]]},{"name":"MENTE → MENT","items":[["Normalmente","Normalement"],["Naturalmente","Naturellement"],["Exatamente","Exactement"],["Completamente","Complètement"],["Finalmente","Finalement"],["Rapidamente","Rapidement"],["Diretamente","Directement"],["Especialmente","Spécialement"],["Provavelmente","Probablement"],["Absolutamente","Absolument"],["Simplesmente","Simplement"],["Realmente","Réellement"],["Recentemente","Récemment"],["Sinceramente","Sincèrement"],["Lentamente","Lentement"]]},{"name":"OSO → EUX","items":[["Curioso","Curieux"],["Nervoso","Nerveux"],["Perigoso","Dangereux"],["Delicioso","Délicieux"],["Famoso (notável)","Fameux"],["Misterioso","Mystérieux"],["Generoso","Généreux"],["Precioso","Précieux"],["Corajoso","Courageux"],["Religioso","Religieux"]]},{"name":"VEL → BLE","items":[["Possível","Possible"],["Impossível","Impossible"],["Disponível","Disponible"],["Confortável","Confortable"],["Agradável","Agréable"],["Aceitável","Acceptable"],["Responsável","Responsable"],["Favorável","Favorable"],["Incrível","Incroyable"],["Visível","Visible"],["Terrível","Terrible"],["Horrível","Horrible"]]},{"name":"ISTA → ISTE","items":[["Turista","Touriste"],["Artista","Artiste"],["Dentista","Dentiste"],["Jornalista","Journaliste"],["Especialista","Spécialiste"],["Pianista","Pianiste"],["Ciclista","Cycliste"],["Economista","Économiste"],["Otimista","Optimiste"],["Pessimista","Pessimiste"]]},{"name":"ISMO → ISME","items":[["Turismo","Tourisme"],["Cristianismo","Christianisme"],["Capitalismo","Capitalisme"],["Socialismo","Socialisme"],["Otimismo","Optimisme"],["Pessimismo","Pessimisme"],["Realismo","Réalisme"],["Mecanismo","Mécanisme"],["Organismo","Organisme"],["Alcoolismo","Alcoolisme"]]},{"name":"ÂNCIA / ÊNCIA → ANCE / ENCE","items":[["Importância","Importance"],["Distância","Distance"],["Elegância","Élégance"],["Ambulância","Ambulance"],["Tolerância","Tolérance"],["Experiência","Expérience"],["Diferença","Différence"],["Urgência","Urgence"],["Presença","Présence"],["Ausência","Absence"],["Paciência","Patience"],["Existência","Existence"],["Independência","Indépendance"]]},{"name":"ICO → IQUE","items":[["Histórico","Historique"],["Turístico","Touristique"],["Econômico","Économique"],["Político","Politique"],["Automático","Automatique"],["Eletrônico","Électronique"],["Romântico","Romantique"],["Fantástico","Fantastique"],["Prático","Pratique"],["Típico","Typique"],["Clássico","Classique"],["Mágico","Magique"],["Autêntico","Authentique"],["Elétrico","Électrique"]]},{"name":"Palavras muito semelhantes","items":[["Hotel","Hôtel"],["Restaurante","Restaurant"],["Menu","Menu"],["Táxi","Taxi"],["Metrô","Métro"],["Passaporte","Passeport"],["Chocolate","Chocolat"],["Banana","Banane"],["Salada","Salade"],["Tomate","Tomate"],["Sopa","Soupe"],["Café","Café"],["Telefone","Téléphone"],["Internet","Internet"],["Problema","Problème"],["Sistema","Système"],["Museu","Musée"],["Monumento","Monument"],["Parque","Parc"],["Avenida","Avenue"],["Banco","Banque"],["Farmácia","Pharmacie"],["Hospital","Hôpital"],["Garagem","Garage"],["Bagagem","Bagage"],["Bilhete","Billet"],["Música","Musique"],["Cultura","Culture"],["Moderno","Moderne"],["Natural","Naturel"]]}],"notes":"As terminações são tendências, não regras universais. A raiz e o significado também podem mudar. Para felicidade cotidiana, prefira bonheur a félicité."},{"id":2,"title":"Pronúncia","groups":[{"name":"","items":[["Bom dia","Bonjour"],["Três","Trois"],["Água","Eau"],["Chocolate","Chocolat"],["Montanha","Montagne"],["Vinho","Vin"],["Muito","Beaucoup"],["Paris","Paris"],["Francês","Français"],["Dois","Deux"],["Bilhete","Billet"],["Vocês têm","Vous avez"]]}],"notes":"OU soa como U; OI como UÁ; EAU e AU como Ô; CH geralmente como X; PH como F; GN como NH. O U francês é produzido com a língua de I e os lábios arredondados. AN, EN, ON e IN frequentemente são nasais. Muitas consoantes finais são mudas. Em vous avez, ocorre ligação com som de Z."},{"id":3,"title":"Pronomes e possessivos","groups":[{"name":"","items":[["Eu","Je"],["Tu","Tu"],["Ele","Il"],["Ela","Elle"],["A gente","On"],["Nós","Nous"],["Você formal / vocês","Vous"],["Eles","Ils"],["Elas","Elles"]]},{"name":"Possessivos: masculino / feminino / plural","items":[["Meu, minha, meus","Mon, ma, mes"],["Teu, tua, teus","Ton, ta, tes"],["Dele ou dela","Son, sa, ses"],["Nosso, nossa, nossos","Notre, notre, nos"],["Seu, sua, seus (formal)","Votre, votre, vos"],["Deles, delas","Leur, leur, leurs"],["Meu passaporte","Mon passeport"],["Minha esposa","Ma femme"],["Meu quarto","Ma chambre"],["Meus documentos","Mes documents"],["Nosso hotel","Notre hôtel"],["Nossas malas","Nos valises"],["Seu nome","Votre nom"],["Seus documentos","Vos documents"],["É o meu","C’est le mien"],["É a minha","C’est la mienne"]]}],"notes":"Concordam com o objeto possuído. Antes de vogal ou h mudo, use mon, ton, son mesmo com substantivo feminino: mon adresse."},{"id":4,"title":"Verbos essenciais","groups":[{"name":"","items":[["Ser / estar","Être — je suis"],["Ter","Avoir — j’ai"],["Ir","Aller — je vais"],["Querer","Vouloir — je veux"],["Poder","Pouvoir — je peux"],["Dever","Devoir — je dois"],["Fazer","Faire — je fais"],["Saber","Savoir — je sais"],["Falar","Parler — je parle"],["Compreender","Comprendre — je comprends"],["Comer","Manger — je mange"],["Beber","Boire — je bois"],["Comprar","Acheter — j’achète"],["Pagar","Payer — je paie"],["Procurar","Chercher — je cherche"],["Precisar","Avoir besoin — j’ai besoin"],["Gostar","Aimer — j’aime"],["Pegar","Prendre — je prends"],["Viajar","Voyager — je voyage"],["Hospedar-se","Loger — je loge"]]},{"name":"Formas úteis para entender perguntas","items":[["Você tem / nós temos","Vous avez / nous avons"],["Você é / nós somos","Vous êtes / nous sommes"],["Você vai / nós vamos","Vous allez / nous allons"],["Você pode","Vous pouvez"],["Você quer","Vous voulez"]]}]},{"id":5,"title":"Gramática mínima","groups":[{"name":"Artigos","items":[["O, a, os/as","Le, la, les"],["Um, uma, uns/umas","Un, une, des"],["O hotel","L’hôtel"],["Água (quantidade indefinida)","De l’eau"],["Do peixe","Du poisson"]]},{"name":"Preposições e conectores","items":[["Em / a","À"],["De","De"],["Dentro de","Dans"],["Com","Avec"],["Sem","Sans"],["Para","Pour"],["Sobre","Sur"],["E","Et"],["Ou","Ou"],["Mas","Mais"],["Porque","Parce que"],["Também","Aussi"],["Mais","Plus"],["Menos","Moins"],["Hoje","Aujourd’hui"],["Amanhã","Demain"],["Agora","Maintenant"],["Aqui","Ici"],["Lá","Là"],["Perto","Près"],["Longe","Loin"],["Antes","Avant"],["Depois","Après"],["Já","Déjà"],["Ainda","Encore"],["Sempre","Toujours"]]},{"name":"Negação e perguntas","items":[["Não compreendo","Je ne comprends pas"],["Não tenho nada","Je n’ai rien"],["Nunca","Jamais"],["Onde?","Où ?"],["Quando?","Quand ?"],["Quanto?","Combien ?"],["Como?","Comment ?"],["Por quê?","Pourquoi ?"],["O quê?","Quoi ?"],["Qual?","Quel ?"]]}]},{"id":6,"title":"Estruturas para multiplicar frases","groups":[{"name":"","items":[["Gostaria de um café","Je voudrais un café"],["Gostaria de reservar","Je voudrais réserver"],["Tenho uma reserva","J’ai une réservation"],["Tenho fome","J’ai faim"],["Tenho sede","J’ai soif"],["Preciso de ajuda","J’ai besoin d’aide"],["Preciso de um táxi","J’ai besoin d’un taxi"],["Onde fica o metrô?","Où est le métro ?"],["Onde ficam os banheiros?","Où sont les toilettes ?"],["Posso entrar?","Est-ce que je peux entrer ?"],["Posso pagar?","Est-ce que je peux payer ?"],["Vocês têm uma mesa?","Est-ce que vous avez une table ?"],["Quanto custa?","Combien ça coûte ?"],["Quanto tempo?","Combien de temps ?"],["Vou comer","Je vais manger"],["Vou pegar o metrô","Je vais prendre le métro"],["Vou ficar quatro noites","Je vais rester quatre nuits"]]}],"notes":"Exercício: substitua café por taxi, métro por restaurant e entrer por payer. Je vais + infinitivo expressa futuro próximo."},{"id":7,"title":"Números, preços e horários","groups":[{"name":"","items":[["0","zéro"],["1","un"],["2","deux"],["3","trois"],["4","quatre"],["5","cinq"],["6","six"],["7","sept"],["8","huit"],["9","neuf"],["10","dix"],["11","onze"],["12","douze"],["13","treize"],["14","quatorze"],["15","quinze"],["16","seize"],["17","dix-sept"],["18","dix-huit"],["19","dix-neuf"],["20","vingt"],["21","Vingt et un"],["30","Trente"],["40","Quarante"],["50","Cinquante"],["60","Soixante"],["70","Soixante-dix"],["71","Soixante et onze"],["80","Quatre-vingts"],["81","Quatre-vingt-un"],["90","Quatre-vingt-dix"],["99","Quatre-vingt-dix-neuf"],["100","Cent"],["Mil","Mille"],["A que horas?","À quelle heure ?"],["Onze horas","Onze heures"],["Meio-dia","Midi"],["Dezoito e quinze","Dix-huit heures quinze"],["Vinte euros","Vingt euros"]]}]},{"id":8,"title":"Imigração e hotel","groups":[{"name":"","items":[["Qual o motivo da viagem?","Quel est le motif de votre voyage ?"],["Estou de férias","Je suis ici en vacances"],["Viajo com minha esposa","Je voyage avec ma femme"],["Fico quatro noites em Paris","Je reste quatre nuits à Paris"],["Depois vou à Itália","Ensuite, je vais en Italie"],["Tenho passagem de volta","J’ai un billet de retour"],["Aqui está meu passaporte","Voici mon passeport"],["Tenho uma reserva em meu nome","J’ai une réservation à mon nom"],["Café da manhã está incluído?","Le petit déjeuner est inclus ?"],["Onde fica meu quarto?","Où est ma chambre ?"],["Qual a senha do Wi-Fi?","Quel est le mot de passe du Wi-Fi ?"],["Podemos deixar as malas aqui?","Pouvons-nous laisser nos bagages ici ?"]]}]},{"id":9,"title":"Restaurante","groups":[{"name":"","items":[["Boa noite","Bonsoir"],["Uma mesa para dois, por favor","Une table pour deux, s’il vous plaît"],["O cardápio, por favor","La carte, s’il vous plaît"],["O que recomenda?","Qu’est-ce que vous recommandez ?"],["Um bife bem passado","Un steak bien cuit"],["Minha esposa gostaria de peixe","Ma femme voudrait du poisson"],["Uma salada mista","Une salade mixte"],["Água sem gás","De l’eau plate"],["Água com gás","De l’eau gazeuse"],["Sem gelo","Sans glace"],["A conta, por favor","L’addition, s’il vous plaît"],["Posso pagar com cartão?","Je peux payer par carte ?"],["Está delicioso","C’est délicieux !"]]}]},{"id":10,"title":"Transporte, compras e emergências","groups":[{"name":"","items":[["É longe?","C’est loin ?"],["É perto daqui?","C’est près d’ici ?"],["Posso ir a pé?","Je peux y aller à pied ?"],["À direita","À droite"],["À esquerda","À gauche"],["Em frente","Tout droit"],["Gostaria de dois ingressos","Je voudrais deux billets"],["Onde fica a entrada?","Où est l’entrée ?"],["Onde fica a saída?","Où est la sortie ?"],["A que horas abre?","À quelle heure ça ouvre ?"],["A que horas fecha?","À quelle heure ça ferme ?"],["Procuro uma camiseta","Je cherche un tee-shirt"],["Posso experimentar?","Je peux essayer ?"],["Tem outras cores?","Vous avez d’autres couleurs ?"],["Preciso de um médico","J’ai besoin d’un médecin"],["Pode me ajudar?","Pouvez-vous m’aider ?"]]}]},{"id":11,"title":"Revisão e sobrevivência","groups":[{"name":"","items":[["Com licença","Excusez-moi"],["Por favor","S’il vous plaît"],["Muito obrigado","Merci beaucoup"],["Não compreendo","Je ne comprends pas"],["Você fala inglês?","Parlez-vous anglais ?"],["Pode falar mais devagar?","Pouvez-vous parler plus lentement ?"],["Pode repetir?","Pouvez-vous répéter ?"],["Até logo","À bientôt"],["Adeus","Au revoir"]]},{"name":"Falsos amigos e vocabulário útil","items":[["Esperar","Attendre"],["Ouvir","Entendre"],["Alegar","Prétendre"],["Aluguel","Location"],["Livraria","Librairie"],["Biblioteca","Bibliothèque"],["Almoço","Déjeuner"],["Café da manhã","Petit déjeuner"],["Jantar","Dîner"],["Ficar","Rester"]]}]}];
+const ICON={1:'🔤',2:'👄',3:'👤',4:'⚙️',5:'🧩',6:'🔁',7:'🔢',8:'🛂',9:'🍽️',10:'🚇',11:'🆘'};
+const SHORT={1:'Cognatos',2:'Pronúncia',3:'Pronomes',4:'Verbos',5:'Gramática',6:'Estruturas',7:'Números',8:'Imigração e hotel',9:'Restaurante',10:'Transporte e compras',11:'Sobrevivência'};
+
+/* ---------- cards ---------- */
+const CARDS=[];
+DATA.forEach(sec=>sec.groups.forEach((g,gi)=>g.items.forEach(([pt,fr],ii)=>CARDS.push({id:sec.id+'.'+gi+'.'+ii,s:sec.id,g:g.name,pt,fr}))));
+const BYID=Object.fromEntries(CARDS.map(c=>[c.id,c]));
+const isList=c=>/—|\s\/\s/.test(c.fr)||(c.fr.includes(', ')&&c.pt.includes(', '));
+const simple=c=>!isList(c);
+
+/* ---------- state ---------- */
+const KEY='frances_acelerado_v1';
+const DEF=()=>({v:1,cards:{},xp:{},streak:{last:null,count:0},newToday:{d:null,n:0},plan:{done:{},active:null},
+ settings:{goal:50,newPerDay:15,dir:'pt',rate:0.9,voice:'',hideFr:false,sections:[1,2,6,8,9,10,11]}});
+let S=(()=>{try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v===1){const d=DEF();return Object.assign(d,s,{settings:Object.assign(d.settings,s.settings),plan:Object.assign(d.plan,s.plan||{})});}}catch(e){}return DEF();})();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>ymd(new Date());
+function addXP(n){if(n<=0)return;const t=today();S.xp[t]=(S.xp[t]||0)+n;
+ if(S.streak.last!==t){const y=ymd(new Date(Date.now()-864e5));S.streak.count=S.streak.last===y?S.streak.count+1:1;S.streak.last=t;}
+ save();badge();}
+function streakNow(){const t=today(),y=ymd(new Date(Date.now()-864e5));return (S.streak.last===t||S.streak.last===y)?S.streak.count:0;}
+function resetNewToday(){if(S.newToday.d!==today())S.newToday={d:today(),n:0};}
+
+/* ---------- SRS (SM-2 simplificado) ---------- */
+function nextState(prev,q){const c=Object.assign({ef:2.5,iv:0,r:0,due:0,l:0},prev||{});const now=Date.now();
+ if(q===0){c.r=0;c.l++;c.iv=0;c.due=now+60e3;c.ef=Math.max(1.3,c.ef-0.2);}
+ else{ if(c.r===0)c.iv=q===1?0.5:q===2?1:3;
+  else if(c.r===1)c.iv=q===1?2:q===2?3:6;
+  else c.iv=Math.round(c.iv*(q===1?1.2:q===2?c.ef:c.ef*1.3)*10)/10;
+  c.ef=Math.max(1.3,c.ef+(q===1?-0.15:q===3?0.15:0));c.r++;c.due=now+c.iv*864e5;}
+ c.last=now;return c;}
+function grade(id,q){if(!S.cards[id]){resetNewToday();S.newToday.n++;}S.cards[id]=nextState(S.cards[id],q);save();}
+function fmtIv(d){if(d<=0)return '1 min';if(d<1)return Math.round(d*24)+'h';if(d<30)return Math.round(d)+'d';if(d<365)return Math.round(d/30)+'m';return (d/365).toFixed(1)+'a';}
+const isDue=id=>S.cards[id]&&S.cards[id].due<=Date.now();
+const mastered=id=>S.cards[id]&&S.cards[id].iv>=7;
+
+/* ---------- texto ---------- */
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+function frNum(n){const u=['zéro','un','deux','trois','quatre','cinq','six','sept','huit','neuf','dix','onze','douze','treize','quatorze','quinze','seize','dix-sept','dix-huit','dix-neuf'];const t={2:'vingt',3:'trente',4:'quarante',5:'cinquante',6:'soixante'};
+ if(n<20)return u[n];if(n<70){const d=Math.floor(n/10),r=n%10;return t[d]+(r===0?'':r===1?' et un':'-'+u[r]);}
+ if(n<80)return n===71?'soixante et onze':'soixante-'+u[n-60];
+ if(n<100){const r=n-80;return r===0?'quatre-vingts':'quatre-vingt-'+u[r];}
+ if(n===100)return 'cent';if(n<200)return 'cent '+frNum(n-100);
+ if(n<1000){const h=Math.floor(n/100),r=n%100;return u[h]+(r?' cent '+frNum(r):' cents');}
+ if(n===1000)return 'mille';return String(n);}
+function words(s){return s.replace(/(\d+)\s*h\s*(\d+)/gi,(m,a,b)=>frNum(+a)+' heures '+frNum(+b)).replace(/\d+/g,m=>frNum(+m));}
+function norm(s,acc){s=words(String(s)).toLowerCase().replace(/[’`´ʼ]/g,"'").replace(/œ/g,'oe').replace(/[.,!?¿¡;:«»"()…]/g,' ').replace(/-/g,' ').replace(/'/g,"' ").replace(/\s+/g,' ').trim();
+ if(!acc)s=s.normalize('NFD').replace(/[̀-ͯ]/g,'');return s;}
+function lev(a,b){if(a===b)return 0;const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let p=Array.from({length:n+1},(_,i)=>i);
+ for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c;}return p[n];}
+const sim=(a,b)=>(!a.length&&!b.length)?1:1-lev(a,b)/Math.max(a.length,b.length);
+function scoreText(user,target){const ua=norm(user,true),ta=norm(target,true);if(ua===ta)return 100;
+ const un=norm(user,false),tn=norm(target,false);if(un===tn)return 90;return Math.max(0,Math.round(sim(un,tn)*100)-5);}
+function wordDiff(user,target){const got=new Set(norm(user,false).split(' '));
+ return target.split(/\s+/).map(w=>{const k=norm(w,false);return !k?esc(w):got.has(k.split(' ').pop())||k.split(' ').every(x=>got.has(x))?'<span class="w-ok">'+esc(w)+'</span>':'<span class="w-bad">'+esc(w)+'</span>';}).join(' ');}
+
+/* ---------- voz ---------- */
+let VOICES=[];
+function loadVoices(){if(!('speechSynthesis' in window))return;VOICES=speechSynthesis.getVoices().filter(v=>/^fr/i.test(v.lang));}
+if('speechSynthesis' in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices;}
+function pickVoice(){if(S.settings.voice){const v=VOICES.find(v=>v.voiceURI===S.settings.voice);if(v)return v;}
+ const fr=VOICES.filter(v=>/fr[-_]FR/i.test(v.lang));const all=fr.length?fr:VOICES;
+ return all.find(v=>/premium|enhanced|aprimorad|améliorée|amélioré/i.test(v.name))||all.find(v=>/thomas|amélie|audrey|aurélie|marie/i.test(v.name))||all.find(v=>v.localService)||all[0]||null;}
+function spoken(t){return t.replace(/\([^)]*\)/g,'').replace(/\s*—\s*/g,'. ').replace(/\s\/\s/g,', ').trim();}
+function say(t,slow){if(!('speechSynthesis' in window)){toast('Sem síntese de voz neste navegador');return;}
+ try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(spoken(t));u.lang='fr-FR';const v=pickVoice();if(v)u.voice=v;u.rate=slow?0.55:S.settings.rate;speechSynthesis.speak(u);}catch(e){}}
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let srBroken=false;
+function listen(){return new Promise((res,rej)=>{let r;try{r=new SR();}catch(e){rej('unsupported');return;}
+ r.lang='fr-FR';r.interimResults=false;r.maxAlternatives=5;r.continuous=false;let done=false;
+ r.onresult=e=>{done=true;const a=[];for(let i=0;i<e.results[0].length;i++)a.push(e.results[0][i].transcript);res(a);};
+ r.onerror=e=>{if(!done){done=true;rej(e.error||'erro');}};r.onend=()=>{if(!done){done=true;rej('no-speech');}};
+ listen.cur=r;try{r.start();}catch(e){rej('start');}});}
+async function recorder(){const st=await navigator.mediaDevices.getUserMedia({audio:true});const mr=new MediaRecorder(st);const ch=[];
+ mr.ondataavailable=e=>ch.push(e.data);mr.start();
+ return{stop:()=>new Promise(r=>{mr.onstop=()=>{st.getTracks().forEach(t=>t.stop());r(URL.createObjectURL(new Blob(ch,{type:mr.mimeType||'audio/mp4'})));};mr.stop();})};}
+
+/* ---------- UI base ---------- */
+const $=s=>document.querySelector(s);
+const V=$('#view');
+let stack=[];
+function setTitle(t,canBack){$('#title').textContent=t;$('#back').hidden=!canBack;}
+function go(fn,...a){stack.push([fn,a]);fn(...a);window.scrollTo(0,0);}
+function back(){stack.pop();const t=stack[stack.length-1];if(t)t[0](...t[1]);else tab('home');}
+$('#back').onclick=back;
+function tab(t){document.body.classList.remove('insession');stopTimers();document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));stack=[];go(VIEWS[t]);}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>tab(b.dataset.t));
+function badge(){const x=S.xp[today()]||0;$('#badge').innerHTML='🔥'+streakNow()+' · ⭐'+x;}
+function toast(m){const d=document.createElement('div');d.className='toast';d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),2200);}
+function h(html){V.innerHTML=html;}
+function on(sel,ev,fn){V.querySelectorAll(sel).forEach(el=>el.addEventListener(ev,fn));}
+let timers=[];function stopTimers(){timers.forEach(clearInterval);timers=[];}
+function spkBtns(){on('[data-say]','click',e=>{e.stopPropagation();const el=e.currentTarget;say(el.dataset.say,el.dataset.slow==='1');});}
+function ring(score){const r=48,c=2*Math.PI*r,col=score>=85?'var(--ok)':score>=60?'var(--warn)':'var(--bad)';
+ return `<div class="ring"><svg width="110" height="110"><circle cx="55" cy="55" r="${r}" fill="none" stroke="var(--chip)" stroke-width="10"/><circle cx="55" cy="55" r="${r}" fill="none" stroke="${col}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-score/100)}"/></svg><b>${score}</b></div>`;}
+
+/* ---------- seleção de cartões ---------- */
+const secSet=()=>new Set(S.settings.sections);
+function pool(f){const ss=secSet();return CARDS.filter(c=>ss.has(c.s)&&(!f||f(c)));}
+function prio(c){const st=S.cards[c.id];if(!st)return 1.6+Math.random();let p=st.due<=Date.now()?3:0;p+=Math.min(st.l,3)*0.7;if(st.iv<3)p+=1;return p+Math.random()*1.2;}
+function pickN(list,n){return list.map(c=>[prio(c),c]).sort((a,b)=>b[0]-a[0]).slice(0,n).map(x=>x[1]).sort(()=>Math.random()-.5);}
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+
+const MODES={
+ flash:{n:'Flashcards',i:'🃏',d:'Repetição espaçada'},
+ ouvir:{n:'Ouça e escolha',i:'👂',d:'Treine o ouvido'},
+ falar:{n:'Fale e pontue',i:'🎤',d:'Pronúncia com nota'},
+ ditado:{n:'Ditado',i:'✍️',d:'Ouça e escreva'},
+ cognatos:{n:'Cognatos',i:'🔤',d:'Aplique as regras'},
+ montar:{n:'Monte a frase',i:'🧩',d:'Ordene as palavras'}};
+
+/* ---------- INÍCIO ---------- */
+function vHome(){setTitle('Francês Acelerado',false);badge();
+ const ss=secSet();const due=CARDS.filter(c=>ss.has(c.s)&&isDue(c.id)).length;resetNewToday();
+ const fresh=Math.min(Math.max(0,S.settings.newPerDay-S.newToday.n),CARDS.filter(c=>ss.has(c.s)&&!S.cards[c.id]).length);
+ const x=S.xp[today()]||0,g=S.settings.goal,pct=Math.min(100,Math.round(x/g*100));
+ const studied=Object.keys(S.cards).length,mast=CARDS.filter(c=>mastered(c.id)).length;
+ const act=S.plan.active;
+ h(`<div class="card"><div class="row" style="justify-content:space-between;margin-bottom:10px"><b>Meta de hoje</b><span class="muted small">${x} / ${g} XP</span></div>
+  <div class="bar"><i style="width:${pct}%;background:${pct>=100?'var(--ok)':'var(--acc)'}"></i></div>
+  <div class="stat" style="margin-top:14px"><div><b>🔥 ${streakNow()}</b><small>dias seguidos</small></div><div><b>${studied}</b><small>vistos de ${CARDS.length}</small></div><div><b>${mast}</b><small>dominados</small></div></div></div>
+ ${act?`<div class="card row" id="planbar"><span style="font-size:24px">⏱️</span><div style="flex:1"><b>${PLAN[act.i].t}</b><div class="muted small">Plano de 4 horas</div></div><span class="timer" id="tmr"></span></div>`:''}
+ <button class="big" id="daily">▶ Revisão do dia · ${due} p/ revisar + ${fresh} novos</button>
+ <div class="row" style="margin:12px 2px 0;justify-content:space-between"><span class="small muted">Seções: ${S.settings.sections.length===11?'todas':S.settings.sections.map(s=>ICON[s]).join(' ')}</span><button class="btn" id="secs">Escolher seções</button></div>
+ <h2>Modos de treino</h2><div class="grid">${Object.entries(MODES).map(([k,m])=>`<button class="mode" data-m="${k}"><span class="ic">${m.i}</span><b>${m.n}</b><small>${m.d}</small></button>`).join('')}</div>
+ <h2>Guias</h2>
+ <div class="card list" style="padding:4px 16px">
+  <div class="it" data-go="plan"><span style="font-size:24px">🗓️</span><div class="tx"><div class="fr" style="font-size:16px">Plano de 4 horas</div><div class="pt">Roteiro do guia com cronômetro</div></div><span class="muted">›</span></div>
+  <div class="it" data-go="rules"><span style="font-size:24px">📖</span><div class="tx"><div class="fr" style="font-size:16px">Regras rápidas</div><div class="pt">Cognatos, pronúncia e possessivos</div></div><span class="muted">›</span></div>
+  <div class="it" data-go="test"><span style="font-size:24px">🎯</span><div class="tx"><div class="fr" style="font-size:16px">Teste final do guia</div><div class="pt">Responda sem consultar</div></div><span class="muted">›</span></div>
+ </div>`);
+ $('#daily').onclick=()=>startFlash();$('#secs').onclick=()=>go(vSections);
+ on('[data-m]','click',e=>startMode(e.currentTarget.dataset.m));
+ on('[data-go]','click',e=>go({plan:vPlan,rules:vRules,test:vTest}[e.currentTarget.dataset.go]));
+ if(act){const pb=$('#planbar');pb.onclick=()=>go(vPlan);tickTimer();timers.push(setInterval(tickTimer,1000));}}
+function tickTimer(){const el=$('#tmr');const a=S.plan.active;if(!el||!a)return;const left=PLAN[a.i].min*60-Math.floor((Date.now()-a.start)/1000);
+ el.textContent=left>0?Math.floor(left/60)+':'+String(left%60).padStart(2,'0'):'⏰ fim';}
+
+function vSections(){setTitle('Seções',true);
+ const cnt=s=>CARDS.filter(c=>c.s===s).length;
+ h(`<div class="chips" style="margin-bottom:14px"><button class="chip" data-p="all">Todas</button><button class="chip" data-p="trip">Só viagem</button><button class="chip" data-p="base">Base (1–7)</button></div>
+ <div class="card list" style="padding:4px 16px">${DATA.map(s=>{const st=CARDS.filter(c=>c.s===s.id);const m=st.filter(c=>mastered(c.id)).length;
+  return `<div class="it" data-s="${s.id}"><span style="font-size:22px">${ICON[s.id]}</span><div class="tx"><div class="fr" style="font-size:16px">${s.id}. ${esc(SHORT[s.id])}</div><div class="pt">${cnt(s.id)} itens · ${m} dominados</div></div><span class="check ${S.settings.sections.includes(s.id)?'on':''}">${S.settings.sections.includes(s.id)?'✓':''}</span></div>`}).join('')}</div>`);
+ on('[data-s]','click',e=>{const id=+e.currentTarget.dataset.s;const a=S.settings.sections;const i=a.indexOf(id);if(i>=0){if(a.length>1)a.splice(i,1);}else a.push(id);a.sort((x,y)=>x-y);save();vSections();});
+ on('[data-p]','click',e=>{const p=e.currentTarget.dataset.p;S.settings.sections=p==='all'?DATA.map(s=>s.id):p==='trip'?[6,8,9,10,11]:[1,2,3,4,5,6,7];save();vSections();});}
+
+/* ---------- SESSÃO: FLASHCARDS ---------- */
+let F=null;
+function startFlash(list,label){const ss=secSet();let q;
+ if(list)q=list.slice();
+ else{const due=CARDS.filter(c=>ss.has(c.s)&&isDue(c.id)).sort((a,b)=>S.cards[a.id].due-S.cards[b.id].due).slice(0,50);
+  resetNewToday();const nl=Math.max(0,S.settings.newPerDay-S.newToday.n);
+  const fresh=CARDS.filter(c=>ss.has(c.s)&&!S.cards[c.id]).slice(0,nl);
+  q=[...due,...fresh];
+  if(!q.length){stack.push([vDone,[]]);return vDone();}}
+ F={q,total:q.length,done:0,res:[0,0,0,0],xp:0,label:label||'Flashcards',shown:false};
+ document.body.classList.add('insession');stack.push([vFlash,[]]);vFlash();}
+function vDone(){setTitle('Tudo em dia',true);document.body.classList.remove('insession');
+ h(`<div class="empty"><div class="e">🎉</div><h2>Nada para revisar agora</h2><p class="muted">Você atingiu o limite de cartões novos de hoje ou concluiu as seções escolhidas.</p></div>
+ <button class="big" id="ahead">Estudar adiantado (15 cartões)</button><div style="height:10px"></div><button class="big sec" id="more">+10 cartões novos hoje</button>`);
+ $('#ahead').onclick=()=>{stack.pop();const p=pool();const l=p.filter(c=>S.cards[c.id]).sort((a,b)=>S.cards[a.id].due-S.cards[b.id].due).slice(0,15);startFlash(l.length?l:pickN(p,15),'Adiantado');};
+ $('#more').onclick=()=>{stack.pop();S.settings.newPerDay+=0;resetNewToday();S.newToday.n=Math.max(0,S.newToday.n-10);save();startFlash();};}
+function dirFor(){const d=S.settings.dir;return d==='mix'?(Math.random()<.5?'pt':'fr'):d;}
+function vFlash(){setTitle(F.label,false);
+ if(!F.q.length)return flashEnd();
+ const c=F.q[0];if(!F.cur||F.cur.id!==c.id){F.cur=c;F.d=dirFor();F.shown=false;}
+ const front=F.d==='pt'?c.pt:c.fr,backT=F.d==='pt'?c.fr:c.pt;
+ const pv=[0,1,2,3].map(q=>fmtIv(nextState(S.cards[c.id],q).iv));
+ const st=S.cards[c.id];
+ h(`<div class="sessbar"><button class="x" id="x">✕</button><span class="small muted">${st?(isDue(c.id)?'Revisão':'Adiantado'):'<b style="color:var(--acc)">NOVO</b>'}</span><span class="cnt">${F.done} / ${F.total}${F.q.length>F.total-F.done?' (+'+(F.q.length-(F.total-F.done))+')':''}</span></div>
+ <div class="prog"><i style="width:${F.done/F.total*100}%"></i></div>
+ <div class="card flash" id="fc"><div class="tag">${ICON[c.s]} ${esc(c.g||SHORT[c.s])}</div>
+  <div class="prompt">${esc(front)}</div>
+  ${F.d==='fr'?`<div class="audio"><button data-say="${esc(c.fr)}">🔊</button><button data-say="${esc(c.fr)}" data-slow="1">🐢</button></div>`:''}
+  ${F.shown?`<div class="answer"><div class="${F.d==='pt'?'fr':'pt'}">${esc(backT)}</div>${F.d==='pt'?`<div class="audio"><button data-say="${esc(c.fr)}">🔊</button><button data-say="${esc(c.fr)}" data-slow="1">🐢</button></div>`:''}</div>`:'<div class="muted small" style="margin-top:26px">Toque para ver a resposta</div>'}
+ </div>
+ ${F.shown?`<div class="grades"><button class="g0" data-q="0">Errei<small>${pv[0]}</small></button><button class="g1" data-q="1">Difícil<small>${pv[1]}</small></button><button class="g2" data-q="2">Bom<small>${pv[2]}</small></button><button class="g3" data-q="3">Fácil<small>${pv[3]}</small></button></div>`:'<button class="big" id="show">Mostrar resposta</button>'}`);
+ spkBtns();$('#x').onclick=()=>flashEnd();
+ const reveal=()=>{if(F.shown)return;F.shown=true;vFlash();say(c.fr);};
+ if(!F.shown){$('#fc').onclick=reveal;$('#show').onclick=reveal;if(F.d==='fr'&&!F.played){F.played=c.id;say(c.fr);}}
+ on('[data-q]','click',e=>{const q=+e.currentTarget.dataset.q;grade(c.id,q);F.res[q]++;const xp=q===0?1:2;F.xp+=xp;addXP(xp);
+  F.q.shift();if(q===0){F.q.splice(Math.min(3,F.q.length),0,c);}else F.done++;F.cur=null;F.played=null;vFlash();});}
+function flashEnd(){document.body.classList.remove('insession');setTitle('Resultado',true);
+ const n=F.res.reduce((a,b)=>a+b,0);
+ h(`<div class="empty"><div class="e">${n?'💪':'👋'}</div><h2>${n?'Sessão concluída':'Sessão encerrada'}</h2><p class="muted">+${F.xp} XP</p></div>
+ <div class="card stat"><div><b style="color:#d64045">${F.res[0]}</b><small>Errei</small></div><div><b style="color:#e9a23b">${F.res[1]}</b><small>Difícil</small></div><div><b style="color:#1f9d74">${F.res[2]}</b><small>Bom</small></div><div><b style="color:#2f6fd6">${F.res[3]}</b><small>Fácil</small></div></div>
+ <button class="big" id="again">Continuar estudando</button><div style="height:10px"></div><button class="big sec" id="home">Voltar ao início</button>`);
+ $('#again').onclick=()=>{stack=[[vHome,[]]];startFlash();};$('#home').onclick=()=>tab('home');}
+
+/* ---------- SESSÃO: QUIZ (ouvir, falar, ditado, cognatos, montar) ---------- */
+let Q=null;
+function startMode(m,cards){if(m==='flash')return startFlash();
+ let list;const N=m==='falar'?10:12;
+ if(cards)list=cards;
+ else if(m==='cognatos')list=pickN(CARDS.filter(c=>c.s===1),N);
+ else if(m==='montar')list=pickN(pool(c=>simple(c)&&c.fr.replace(/\s*[?!]$/,'').split(' ').length>=3),N);
+ else if(m==='ouvir')list=pickN(pool(),N);
+ else list=pickN(pool(c=>simple(c)&&c.fr.length<=48),N);
+ if(!list.length){toast('Nenhum item nas seções escolhidas para este modo');return;}
+ Q={m,list,i:0,scores:[],miss:[],xp:0,answered:false};
+ document.body.classList.add('insession');stack.push([vQuiz,[]]);vQuiz();}
+function qHead(){return `<div class="sessbar"><button class="x" id="x">✕</button><span class="small muted">${MODES[Q.m].i} ${MODES[Q.m].n}</span><span class="cnt">${Q.i+1} / ${Q.list.length}</span></div><div class="prog"><i style="width:${Q.i/Q.list.length*100}%"></i></div>`;}
+const accentRow=()=>`<div class="accents">${['é','è','ê','à','â','ç','ù','û','ô','î','ë','ï','œ','’'].map(a=>`<button data-acc="${a}">${a}</button>`).join('')}</div>`;
+function bindAccents(inp){on('[data-acc]','click',e=>{e.preventDefault();const a=e.currentTarget.dataset.acc;const s=inp.selectionStart??inp.value.length,t=inp.selectionEnd??s;inp.value=inp.value.slice(0,s)+a+inp.value.slice(t);inp.focus();inp.setSelectionRange(s+1,s+1);});}
+function vQuiz(){if(Q.i>=Q.list.length)return quizEnd();setTitle(MODES[Q.m].n,false);Q.answered=false;
+ ({ouvir:qOuvir,falar:qFalar,ditado:qDitado,cognatos:qCognatos,montar:qMontar})[Q.m](Q.list[Q.i]);
+ $('#x').onclick=()=>quizEnd();}
+function feedback(c,score,extra){Q.answered=true;Q.scores.push(score);if(score<85)Q.miss.push({c,score});
+ const xp=Math.round(score/20);Q.xp+=xp;addXP(xp);
+ const st=S.cards[c.id];if(score<60)grade(c.id,0);else if(!st||isDue(c.id))grade(c.id,score>=90?2:1);
+ const cls=score>=85?'ok':score>=60?'mid':'bad';
+ const ttl=score>=95?'Perfeito! 🎉':score>=85?'Muito bom!':score>=60?'Quase lá':'Vamos rever';
+ const fb=document.createElement('div');fb.className='fb '+cls;
+ fb.innerHTML=`<div class="row"><h3 style="flex:1">${ttl}</h3><b>${score}/100</b></div>${extra||''}<div class="row" style="margin-top:8px"><div style="flex:1"><div class="ans">${esc(c.fr)}</div><div class="muted">${esc(c.pt)}</div></div><button class="spk" data-say="${esc(c.fr)}">🔊</button><button class="spk" data-say="${esc(c.fr)}" data-slow="1">🐢</button></div>`;
+ const nx=document.createElement('button');nx.className='big';nx.id='next';nx.textContent=Q.i+1<Q.list.length?'Continuar':'Ver resultado';
+ const slot=$('#fbslot');slot.innerHTML='';slot.appendChild(fb);slot.appendChild(nx);spkBtns();
+ nx.onclick=()=>{Q.i++;vQuiz();window.scrollTo(0,0);};nx.scrollIntoView({behavior:'smooth',block:'end'});}
+
+function qOuvir(c){const same=CARDS.filter(x=>x.s===c.s&&x.pt!==c.pt);const others=shuffle(same.length>=3?same:CARDS.filter(x=>x.pt!==c.pt)).slice(0,3);
+ const opts=shuffle([c,...others]);
+ h(qHead()+`<div class="card flash" style="min-height:200px"><div class="tag">O que você ouviu?</div><div class="audio"><button data-say="${esc(c.fr)}" style="width:76px;height:76px;font-size:32px">🔊</button><button data-say="${esc(c.fr)}" data-slow="1" style="width:76px;height:76px;font-size:32px">🐢</button></div></div>
+ <div class="opts">${opts.map(o=>`<button class="opt" data-id="${o.id}">${esc(o.pt)}</button>`).join('')}</div><div id="fbslot"></div>`);
+ spkBtns();say(c.fr);
+ on('.opt','click',e=>{if(Q.answered)return;const id=e.currentTarget.dataset.id;const ok=id===c.id;
+  V.querySelectorAll('.opt').forEach(b=>{if(b.dataset.id===c.id)b.classList.add('ok');else if(b.dataset.id===id)b.classList.add('bad');});
+  feedback(c,ok?100:0);});}
+
+function textQ(c,head,inner,autoplay){h(qHead()+`<div class="card flash" style="min-height:180px">${head}</div>${inner}
+ <input class="inp" id="in" placeholder="Escreva em francês…" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" lang="fr">${accentRow()}
+ <div class="row"><button class="big sec" id="skip" style="flex:1">Não sei</button><button class="big" id="ok" style="flex:2">Verificar</button></div><div id="fbslot"></div>`);
+ spkBtns();const inp=$('#in');bindAccents(inp);if(autoplay)say(c.fr);
+ const check=()=>{if(Q.answered)return;const v=inp.value.trim();if(!v){inp.focus();return;}const sc=scoreText(v,c.fr);
+  inp.blur();$('#ok').disabled=true;$('#skip').disabled=true;
+  feedback(c,sc,`<div class="small">Você escreveu: <b>${esc(v)}</b></div><div style="margin-top:4px">${wordDiff(v,c.fr)}</div>${sc===90?'<div class="small" style="margin-top:4px">⚠️ Só faltaram os acentos.</div>':''}`);if(Q.m==='cognatos')say(c.fr);};
+ $('#ok').onclick=check;inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if(Q.answered)$('#next')?.click();else check();}});
+ $('#skip').onclick=()=>{if(Q.answered)return;$('#ok').disabled=true;$('#skip').disabled=true;feedback(c,0);say(c.fr);};}
+function qDitado(c){textQ(c,`<div class="tag">Ouça e escreva</div><div class="audio"><button data-say="${esc(c.fr)}" style="width:76px;height:76px;font-size:32px">🔊</button><button data-say="${esc(c.fr)}" data-slow="1" style="width:76px;height:76px;font-size:32px">🐢</button></div><div class="muted small" style="margin-top:14px">Dica: ${esc(c.pt)}</div>`,'',true);}
+function qCognatos(c){const rule=c.g&&c.g.includes('→')?c.g:'Palavra parecida';
+ textQ(c,`<div class="tag">Como se diz em francês?</div><div class="prompt">${esc(c.pt)}</div><div style="margin-top:14px"><span class="hl">${esc(rule)}</span></div>`,'',false);}
+
+function qMontar(c){const end=(c.fr.match(/\s*([?!])$/)||[])[1]||'';const target=c.fr.replace(/\s*[?!]$/,'').split(' ');
+ const tset=new Set(target.map(w=>w.toLowerCase()));
+ const dis=shuffle(CARDS.filter(x=>x.s>=4&&x.s!==7&&x.id!==c.id).flatMap(x=>x.fr.replace(/\s*[?!]$/,'').split(' ')).filter(w=>w.length>1&&w===w.toLowerCase()&&!/[,.]/.test(w)&&!tset.has(w))).slice(0,2);
+ const bank=shuffle([...target,...dis].map((w,i)=>({w,i})));let placed=[];
+ const draw=()=>{h(qHead()+`<div class="card" style="text-align:center;padding:22px"><div class="tag">Monte em francês</div><div class="prompt" style="font-size:23px">${esc(c.pt)}</div></div>
+  <div class="slots" id="slots">${placed.map(i=>`<button class="tok" data-p="${i}">${esc(bank[i].w)}</button>`).join('')}${end&&placed.length?'<span class="tok" style="box-shadow:none;border-style:dashed">'+end+'</span>':''}</div>
+  <div class="bank">${bank.map((t,i)=>`<button class="tok ${placed.includes(i)?'used':''}" data-b="${i}">${esc(t.w)}</button>`).join('')}</div>
+  <div class="row"><button class="big sec" id="clr" style="flex:1">Limpar</button><button class="big" id="ok" style="flex:2" ${placed.length?'':'disabled'}>Verificar</button></div><div id="fbslot"></div>`);
+  $('#x').onclick=()=>quizEnd();
+  if(Q.answered)return;
+  on('[data-b]','click',e=>{const i=+e.currentTarget.dataset.b;if(!placed.includes(i)){placed.push(i);draw();}});
+  on('[data-p]','click',e=>{const i=+e.currentTarget.dataset.p;placed=placed.filter(x=>x!==i);draw();});
+  $('#clr').onclick=()=>{placed=[];draw();};
+  $('#ok').onclick=()=>{const got=placed.map(i=>bank[i].w);const exact=got.join(' ')===target.join(' ');
+   let pos=0;target.forEach((w,k)=>{if(got[k]===w)pos++;});const sc=exact?100:Math.round(70*pos/Math.max(target.length,got.length));
+   V.querySelectorAll('button.tok,#ok,#clr').forEach(b=>b.disabled=true);
+   feedback(c,sc,exact?'':`<div class="small">Sua ordem: <b>${esc(got.join(' '))}</b></div>`);say(c.fr);};};
+ draw();}
+
+function qFalar(c){let best=null,tries=0,busy=false;const hide=S.settings.hideFr;
+ const useSR=SR&&!srBroken;
+ const draw=(msg)=>{h(qHead()+`<div class="card flash" style="min-height:230px"><div class="tag">Fale em francês</div><div class="prompt" style="font-size:24px">${esc(c.pt)}</div>
+  <div id="frt" style="margin-top:14px;font-size:22px;font-weight:700;color:var(--pri)">${hide&&!best?'<button class="btn" id="peek">Mostrar francês</button>':esc(c.fr)}</div>
+  <div class="audio"><button data-say="${esc(c.fr)}">🔊</button><button data-say="${esc(c.fr)}" data-slow="1">🐢</button></div></div>
+  ${best?ring(best.score)+`<div style="text-align:center;margin-bottom:6px">${best.heard?'Entendi: <b>'+esc(best.heard)+'</b>':''}</div><div style="text-align:center">${best.heard?wordDiff(best.heard,c.fr):''}</div>`:''}
+  <div style="text-align:center;margin-top:8px"><button class="mic" id="mic">🎤</button><div class="muted small" id="st">${msg||(useSR?'Toque e fale a frase':'Toque para gravar sua voz')}</div></div>
+  <div style="height:12px"></div>${best?`<button class="big" id="next">${Q.i+1<Q.list.length?'Continuar':'Ver resultado'}</button>`:'<button class="big sec" id="skip">Pular</button>'}<div id="fbslot"></div>`);
+  spkBtns();$('#x').onclick=()=>quizEnd();
+  const pk=$('#peek');if(pk)pk.onclick=()=>{$('#frt').textContent=c.fr;};
+  const sk=$('#skip');if(sk)sk.onclick=()=>{Q.scores.push(0);Q.miss.push({c,score:0});Q.i++;vQuiz();};
+  const nx=$('#next');if(nx)nx.onclick=()=>commit();
+  $('#mic').onclick=useSR?doSR:doRec;};
+ const commit=()=>{Q.answered=true;const sc=best?best.score:0;Q.scores.push(sc);if(sc<85)Q.miss.push({c,score:sc});const xp=Math.round(sc/20);Q.xp+=xp;addXP(xp);
+  const st=S.cards[c.id];if(sc<60)grade(c.id,0);else if(!st||isDue(c.id))grade(c.id,sc>=90?2:1);Q.i++;vQuiz();window.scrollTo(0,0);};
+ async function doSR(){if(busy){try{listen.cur&&listen.cur.stop();}catch(e){}return;}busy=true;$('#mic').classList.add('rec');$('#st').textContent='Ouvindo… fale agora';
+  try{const alts=await listen();tries++;let top={score:-1};alts.forEach(a=>{const s=Math.round(sim(norm(a,false),norm(c.fr,false))*100);if(s>top.score)top={score:s,heard:a};});
+   if(!best||top.score>best.score)best=top;busy=false;draw(top.score>=85?'Excelente! Pode tentar de novo ou continuar.':'Tentativa '+tries+' — ouça 🔊 e tente de novo.');}
+  catch(err){busy=false;if(['not-allowed','service-not-allowed','network','unsupported','start','audio-capture'].includes(err)){srBroken=true;draw(err==='network'?'Reconhecimento precisa de internet. Usando gravação.':'Reconhecimento de voz indisponível. Usando gravação.');}
+   else draw('Não ouvi nada. Toque e fale mais perto do microfone.');}}
+ let rec=null,myUrl=null;
+ async function doRec(){if(rec){const r=rec;rec=null;myUrl=await r.stop();drawSelf();return;}
+  try{rec=await recorder();$('#mic').classList.add('rec');$('#mic').textContent='⏹';$('#st').textContent='Gravando… toque para parar';}
+  catch(e){draw('Sem acesso ao microfone. Libere nos Ajustes do iPhone.');}}
+ function drawSelf(){h(qHead()+`<div class="card flash" style="min-height:200px"><div class="tag">Compare e avalie</div><div class="prompt" style="font-size:22px">${esc(c.fr)}</div><div class="muted" style="margin-top:6px">${esc(c.pt)}</div>
+  <div class="audio" style="margin-top:18px"><button data-say="${esc(c.fr)}" title="Original">🔊</button><button id="mine" title="Minha voz">🗣️</button><button id="redo" title="Regravar">🔁</button></div><div class="muted small" style="margin-top:8px">🔊 original · 🗣️ sua voz · 🔁 regravar</div></div>
+  <div class="muted small" style="text-align:center;margin-bottom:8px">Como ficou a sua pronúncia?</div>
+  <div class="grades"><button class="g0" data-s="20">Longe</button><button class="g1" data-s="60">Razoável</button><button class="g2" data-s="85">Boa</button><button class="g3" data-s="100">Igual</button></div><div id="fbslot"></div>`);
+  spkBtns();$('#x').onclick=()=>quizEnd();
+  $('#mine').onclick=()=>{const a=new Audio(myUrl);a.play().catch(()=>{});};$('#redo').onclick=()=>{draw();};
+  on('[data-s]','click',e=>{best={score:+e.currentTarget.dataset.s};commit();});}
+ draw();}
+
+function quizEnd(){document.body.classList.remove('insession');setTitle('Resultado',true);
+ const n=Q.scores.length,avg=n?Math.round(Q.scores.reduce((a,b)=>a+b,0)/n):0;
+ h(`${n?ring(avg):''}<div style="text-align:center"><h2 style="margin:6px 0">${n?(avg>=85?'Mandou bem! 🇫🇷':avg>=60?'Bom progresso':'Continue praticando'):'Sessão encerrada'}</h2><p class="muted">${n} itens · +${Q.xp} XP</p></div>
+ ${Q.miss.length?`<h2>Para revisar</h2><div class="card list" style="padding:4px 16px">${Q.miss.map(m=>`<div class="it"><div class="tx"><div class="fr">${esc(m.c.fr)}</div><div class="pt">${esc(m.c.pt)} · ${m.score}/100</div></div><button class="spk" data-say="${esc(m.c.fr)}">🔊</button></div>`).join('')}</div><button class="big acc" id="redo">Treinar estes de novo</button><div style="height:10px"></div>`:''}
+ <button class="big" id="again">Nova rodada</button><div style="height:10px"></div><button class="big sec" id="home">Voltar ao início</button>`);
+ spkBtns();const m=Q.m,miss=Q.miss.map(x=>x.c);
+ if($('#redo'))$('#redo').onclick=()=>{stack=[[vHome,[]]];startMode(m,shuffle(miss));};
+ $('#again').onclick=()=>{stack=[[vHome,[]]];startMode(m);};$('#home').onclick=()=>tab('home');}
+
+/* ---------- VIAGEM ---------- */
+let showBigEl=null;
+function vTravel(){setTitle('Modo Viagem',false);badge();
+ const secs=[8,9,10,11,6,7];
+ h(`<input class="inp" id="q" placeholder="🔎 Buscar em português ou francês" autocomplete="off" autocorrect="off">
+ <div class="chips" style="margin:12px 0 4px">${secs.map(s=>`<button class="chip" data-j="${s}">${ICON[s]} ${SHORT[s]}</button>`).join('')}</div>
+ <div id="tl"></div><p class="muted small" style="text-align:center">Toque em 🔊 para ouvir · toque na frase para mostrar em tela cheia</p>`);
+ const render=(f)=>{const qn=f?norm(f,false):'';
+  $('#tl').innerHTML=(qn?[{id:0,t:'Resultados'}]:secs.map(s=>({id:s,t:ICON[s]+' '+SHORT[s]}))).map(g=>{
+   const items=(qn?CARDS.filter(c=>norm(c.pt,false).includes(qn)||norm(c.fr,false).includes(qn)):CARDS.filter(c=>c.s===g.id));
+   if(!items.length)return qn?'<p class="muted" style="text-align:center">Nada encontrado</p>':'';
+   return `<h2 id="sec${g.id}">${g.t}</h2><div class="card list" style="padding:4px 16px">${items.slice(0,qn?60:999).map(c=>`<div class="it"><div class="tx" data-big="${c.id}"><div class="fr">${esc(c.fr)}</div><div class="pt">${esc(c.pt)}</div></div><button class="spk" data-say="${esc(c.fr)}">🔊</button></div>`).join('')}</div>`;}).join('');
+  spkBtns();on('[data-big]','click',e=>{const c=BYID[e.currentTarget.dataset.big];say(c.fr);
+   showBigEl=document.createElement('div');showBigEl.className='showbig';showBigEl.innerHTML=`${esc(c.fr)}<small>${esc(c.pt)}</small><small style="font-size:14px">toque para fechar</small>`;showBigEl.onclick=()=>showBigEl.remove();document.body.appendChild(showBigEl);});};
+ render('');$('#q').addEventListener('input',e=>render(e.target.value.trim()));
+ on('[data-j]','click',e=>{$('#q').value='';render('');const el=document.getElementById('sec'+e.currentTarget.dataset.j);if(el)window.scrollTo({top:el.offsetTop-70,behavior:'smooth'});});}
+
+/* ---------- PROGRESSO ---------- */
+function vProgress(){setTitle('Progresso',false);badge();
+ const days=[];for(let i=13;i>=0;i--){const d=new Date(Date.now()-i*864e5);days.push([ymd(d),d]);}
+ const mx=Math.max(S.settings.goal,...days.map(([k])=>S.xp[k]||0));
+ const tot=Object.values(S.xp).reduce((a,b)=>a+b,0);
+ const due=CARDS.filter(c=>isDue(c.id)).length;
+ const prob=CARDS.filter(c=>S.cards[c.id]&&S.cards[c.id].l>0).sort((a,b)=>S.cards[b.id].l-S.cards[a.id].l||S.cards[a.id].ef-S.cards[b.id].ef).slice(0,12);
+ h(`<div class="card stat"><div><b>🔥 ${streakNow()}</b><small>dias seguidos</small></div><div><b>${tot}</b><small>XP total</small></div><div><b>${due}</b><small>p/ revisar</small></div></div>
+ <h2>Últimos 14 dias</h2><div class="card"><div class="days">${days.map(([k,d])=>{const v=S.xp[k]||0;return `<div><i style="height:${Math.max(2,v/mx*70)}px;${v>=S.settings.goal?'background:var(--ok)':''}"></i><small>${d.getDate()}</small></div>`}).join('')}</div></div>
+ <h2>Por seção</h2><div class="card">${DATA.map(s=>{const cs=CARDS.filter(c=>c.s===s.id),n=cs.length,seen=cs.filter(c=>S.cards[c.id]).length,m=cs.filter(c=>mastered(c.id)).length;
+  return `<div style="margin:6px 0 14px"><div class="row" style="justify-content:space-between;margin-bottom:6px"><span>${ICON[s.id]} ${SHORT[s.id]}</span><span class="muted small">${m}/${n} dominados</span></div><div class="bar"><i style="width:${seen/n*100}%;opacity:.35"></i><i class="b2" style="width:${m/n*100}%"></i></div></div>`}).join('')}
+  <div class="muted small">Barra clara = já visto · verde = dominado (intervalo ≥ 7 dias)</div></div>
+ <h2>Cartões problemáticos</h2>${prob.length?`<div class="card list" style="padding:4px 16px">${prob.map(c=>`<div class="it"><div class="tx"><div class="fr">${esc(c.fr)}</div><div class="pt">${esc(c.pt)} · errou ${S.cards[c.id].l}×</div></div><button class="spk" data-say="${esc(c.fr)}">🔊</button></div>`).join('')}</div>
+ <div class="grid"><button class="big acc" id="pf">🃏 Revisar</button><button class="big acc" id="ps">🎤 Falar</button></div>`:'<div class="card muted">Nenhum ainda. Os cartões em que você errar aparecem aqui.</div>'}`);
+ spkBtns();if(prob.length){$('#pf').onclick=()=>{stack=[[vProgress,[]]];startFlash(prob,'Problemáticos');};$('#ps').onclick=()=>{stack=[[vProgress,[]]];startMode('falar',prob.filter(simple));};}}
+
+/* ---------- PLANO 4H ---------- */
+const PLAN=[{t:'Cognatos e sons',min:45,secs:[1,2],modes:['cognatos','flash','falar']},
+ {t:'Gramática e verbos',min:45,secs:[3,4,5],modes:['flash','montar','ouvir']},
+ {t:'Números e perguntas',min:30,secs:[7,5],modes:['ouvir','ditado','flash']},
+ {t:'Situações de viagem',min:90,secs:[6,8,9,10],modes:['flash','falar','montar','ouvir']},
+ {t:'Revisão',min:30,secs:[11,1,6],modes:['flash','falar','ditado']}];
+function vPlan(){setTitle('Plano de 4 horas',true);
+ h(`<p class="muted note" style="margin:0 4px 14px">Roteiro do guia: leia, ouça, repita em voz alta e depois traduza sem olhar. Ao iniciar uma etapa, as seções certas são selecionadas e o cronômetro começa.</p>
+ ${PLAN.map((p,i)=>{const act=S.plan.active&&S.plan.active.i===i,done=S.plan.done[i];return `<div class="card step ${done?'done':''}"><div class="n">${done?'✓':i+1}</div><div style="flex:1"><div class="row" style="justify-content:space-between"><b>${p.t}</b><span class="muted small">${p.min} min</span></div>
+  <div class="muted small" style="margin:4px 0 10px">${p.secs.map(s=>ICON[s]+' '+SHORT[s]).join(' · ')}</div>
+  ${act?`<div class="timer" id="tmr" style="margin-bottom:10px"></div><div class="chips" style="margin-bottom:10px">${p.modes.map(m=>`<button class="chip on" data-pm="${m}">${MODES[m].i} ${MODES[m].n}</button>`).join('')}</div><div class="row"><button class="btn" data-stop="${i}">Pausar</button><button class="btn pri" data-done="${i}">Concluir etapa</button></div>`
+  :`<div class="row"><button class="btn pri" data-start="${i}">${done?'Refazer':'Iniciar'}</button>${done?'':`<button class="btn" data-done="${i}">Marcar feita</button>`}</div>`}</div></div>`}).join('')}
+ <button class="big sec" id="rst">Recomeçar plano</button>`);
+ on('[data-start]','click',e=>{const i=+e.currentTarget.dataset.start;S.plan.active={i,start:Date.now()};S.settings.sections=PLAN[i].secs.slice();save();vPlan();});
+ on('[data-stop]','click',()=>{S.plan.active=null;save();vPlan();});
+ on('[data-done]','click',e=>{const i=+e.currentTarget.dataset.done;S.plan.done[i]=true;if(S.plan.active&&S.plan.active.i===i)S.plan.active=null;save();vPlan();});
+ on('[data-pm]','click',e=>startMode(e.currentTarget.dataset.pm));
+ $('#rst').onclick=()=>{S.plan={done:{},active:null};save();vPlan();};
+ stopTimers();if(S.plan.active){tickTimer();timers.push(setInterval(tickTimer,1000));}}
+
+/* ---------- REGRAS ---------- */
+function vRules(){setTitle('Regras rápidas',true);
+ const cog=DATA[0].groups.filter(g=>g.name.includes('→'));
+ h(`<h2>🔤 Terminações (PT → FR)</h2><div class="card list" style="padding:4px 16px">${cog.map(g=>`<div class="it"><div class="tx"><div class="fr" style="font-size:16px">${esc(g.name)}</div><div class="pt">${g.items.slice(0,3).map(i=>esc(i[0])+' → <b>'+esc(i[1])+'</b>').join(' · ')}</div></div><button class="spk" data-say="${esc(g.items.slice(0,3).map(i=>i[1]).join(', '))}">🔊</button></div>`).join('')}</div>
+ ${DATA.filter(s=>s.notes).map(s=>`<h2>${ICON[s.id]} ${SHORT[s.id]}</h2><div class="card note">${esc(s.notes)}</div>`).join('')}
+ <h2>⚠️ Falsos amigos</h2><div class="card list" style="padding:4px 16px">${DATA[10].groups[1].items.slice(0,5).map(i=>`<div class="it"><div class="tx"><div class="fr">${esc(i[1])}</div><div class="pt">= ${esc(i[0])}</div></div><button class="spk" data-say="${esc(i[1])}">🔊</button></div>`).join('')}</div>`);
+ spkBtns();}
+
+/* ---------- TESTE FINAL ---------- */
+const TEST=[{p:'Transforme: possibilidade, informação, rapidamente, disponível, turista',a:'Possibilité, information, rapidement, disponible, touriste'},
+ {p:'Diga: meu passaporte, nossa reserva, seus documentos',a:'Mon passeport, notre réservation, vos documents'},
+ {p:'Pergunte onde fica o metrô e quanto custa',a:'Où est le métro ? Combien ça coûte ?'},
+ {p:'Peça uma mesa para dois e um bife bem passado',a:'Une table pour deux, s’il vous plaît. Un steak bien cuit.'}];
+function vTest(){setTitle('Teste final',true);
+ h(`<p class="muted note" style="margin:0 4px 14px">Responda falando ou escrevendo, depois confira.</p>${TEST.map((t,i)=>`<div class="card"><b>${i+1}. ${esc(t.p)}</b>
+  <input class="inp" style="margin-top:10px" data-ti="${i}" placeholder="Sua resposta…" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" lang="fr">
+  <div class="row" style="margin-top:10px"><button class="btn pri" data-tc="${i}">Conferir</button><button class="spk" data-say="${esc(t.a)}">🔊</button></div><div id="tr${i}"></div></div>`).join('')}`);
+ spkBtns();on('[data-tc]','click',e=>{const i=+e.currentTarget.dataset.tc;const v=V.querySelector(`[data-ti="${i}"]`).value.trim();const sc=v?scoreText(v,TEST[i].a):0;
+  $('#tr'+i).innerHTML=`<div class="fb ${sc>=85?'ok':sc>=60?'mid':'bad'}" style="margin-bottom:0"><div class="row"><b style="flex:1">Resposta</b>${v?'<b>'+sc+'/100</b>':''}</div><div class="ans" style="font-size:17px">${esc(TEST[i].a)}</div>${v?'<div class="small">'+wordDiff(v,TEST[i].a)+'</div>':''}</div>`;if(v)addXP(Math.round(sc/20));});}
+
+/* ---------- AJUSTES ---------- */
+function vSettings(){setTitle('Ajustes',false);badge();loadVoices();const st=S.settings;
+ const vs=VOICES;const cur=pickVoice();
+ h(`<h2>Estudo</h2><div class="card" style="padding:4px 16px">
+  <div class="set" style="display:block"><div style="margin-bottom:8px">Direção dos flashcards</div><div class="seg">${[['pt','PT → FR'],['fr','FR → PT'],['mix','Misto']].map(([k,l])=>`<button data-dir="${k}" class="${st.dir===k?'on':''}">${l}</button>`).join('')}</div></div>
+  <div class="set"><span>Cartões novos por dia</span><div class="row"><button class="btn" data-np="-5">−</button><b style="min-width:28px;text-align:center">${st.newPerDay}</b><button class="btn" data-np="5">+</button></div></div>
+  <div class="set" style="display:block"><div style="margin-bottom:8px">Meta diária</div><div class="seg">${[20,50,100,150].map(g=>`<button data-goal="${g}" class="${st.goal===g?'on':''}">${g} XP</button>`).join('')}</div></div>
+  <div class="set"><span>Esconder francês no modo Falar</span><button class="check ${st.hideFr?'on':''}" id="hf">${st.hideFr?'✓':''}</button></div></div>
+ <h2>Voz e áudio</h2><div class="card" style="padding:4px 16px">
+  <div class="set" style="display:block"><div style="margin-bottom:8px">Voz francesa</div>
+   ${vs.length?`<select class="inp" id="voice"><option value="">Automática${cur?' ('+esc(cur.name)+')':''}</option>${vs.map(v=>`<option value="${esc(v.voiceURI)}" ${st.voice===v.voiceURI?'selected':''}>${esc(v.name)} · ${esc(v.lang)}</option>`).join('')}</select>`:'<div class="muted small">Nenhuma voz francesa encontrada. Veja a dica abaixo.</div>'}</div>
+  <div class="set" style="display:block"><div class="row" style="justify-content:space-between;margin-bottom:8px"><span>Velocidade</span><b id="rv">${st.rate.toFixed(2)}×</b></div><input type="range" min="0.5" max="1.2" step="0.05" value="${st.rate}" id="rate" style="width:100%"></div>
+  <div class="set"><button class="btn pri" id="test">🔊 Testar voz</button><span class="small muted">Bonjour, je voudrais un café.</span></div></div>
+ <div class="card note"><b>Melhor voz no iPhone (funciona off-line):</b><br>Ajustes → Acessibilidade → Conteúdo Falado → Vozes → <b>Francês</b> → baixe <span class="hl">Thomas (Aprimorada)</span> ou <span class="hl">Amélie (Aprimorada)</span>. Depois feche e reabra o app.</div>
+ <div class="card note"><b>Reconhecimento de voz (modo Falar):</b> ${SR?'disponível neste navegador.':'não disponível aqui.'} No iPhone ele usa o serviço de ditado da Apple e geralmente precisa de internet e do <span class="hl">Ditado</span> ativado (Ajustes → Geral → Teclado). Sem isso, o app passa a gravar sua voz para você comparar com o original e se autoavaliar.</div>
+ <h2>Backup do progresso</h2><div class="card">
+  <div class="row"><button class="btn pri" id="exp">Copiar backup</button><button class="btn" id="share">Compartilhar arquivo</button></div>
+  <textarea class="inp" id="bk" style="margin-top:12px" placeholder="Cole aqui um backup para restaurar…"></textarea>
+  <div class="row" style="margin-top:10px"><button class="btn" id="imp">Restaurar backup colado</button></div></div>
+ <h2>Instalar no iPhone</h2><div class="card note">Abra o endereço do app no <b>Safari</b> → botão Compartilhar <span class="hl">⬆︎</span> → <b>Adicionar à Tela de Início</b>. Abra pelo ícone uma vez com internet; depois ele funciona off-line.</div>
+ <div class="card"><button class="btn" id="reset" style="color:var(--bad)">Apagar todo o progresso</button></div>
+ <p class="muted small" style="text-align:center">Francês Acelerado · ${CARDS.length} itens · v1.0</p>`);
+ on('[data-dir]','click',e=>{st.dir=e.currentTarget.dataset.dir;save();vSettings();});
+ on('[data-np]','click',e=>{st.newPerDay=Math.min(60,Math.max(5,st.newPerDay+(+e.currentTarget.dataset.np)));save();vSettings();});
+ on('[data-goal]','click',e=>{st.goal=+e.currentTarget.dataset.goal;save();vSettings();badge();});
+ $('#hf').onclick=()=>{st.hideFr=!st.hideFr;save();vSettings();};
+ if($('#voice'))$('#voice').onchange=e=>{st.voice=e.target.value;save();say('Bonjour, je voudrais un café.');};
+ $('#rate').oninput=e=>{st.rate=+e.target.value;$('#rv').textContent=st.rate.toFixed(2)+'×';save();};
+ $('#test').onclick=()=>say('Bonjour, je voudrais un café, s’il vous plaît.');
+ const dump=()=>JSON.stringify(S);
+ $('#exp').onclick=async()=>{try{await navigator.clipboard.writeText(dump());toast('Backup copiado ✅');}catch(e){$('#bk').value=dump();$('#bk').select();toast('Copie o texto da caixa');}};
+ $('#share').onclick=async()=>{const f=new File([dump()],'frances-backup-'+today()+'.json',{type:'application/json'});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'Backup Francês Acelerado'});}catch(e){}}
+  else{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();}};
+ $('#imp').onclick=()=>{try{const o=JSON.parse($('#bk').value);if(o.v!==1||!o.cards)throw 0;S=Object.assign(DEF(),o);save();toast('Progresso restaurado ✅');vSettings();}catch(e){toast('Backup inválido');}};
+ let armed=false;$('#reset').onclick=e=>{if(!armed){armed=true;e.target.textContent='Toque de novo para confirmar';setTimeout(()=>{armed=false;if(e.target.isConnected)e.target.textContent='Apagar todo o progresso';},4000);return;}S=DEF();save();toast('Progresso apagado');vSettings();};}
+
+const VIEWS={home:vHome,travel:vTravel,progress:vProgress,settings:vSettings};
+tab('home');
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){navigator.serviceWorker.register('sw.js').catch(()=>{});}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)badge();});
+</script>
+</body>
+</html>

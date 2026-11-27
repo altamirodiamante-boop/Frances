@@ -1,0 +1,19 @@
+FRANCÊS ACELERADO — instalação no iPhone
+
+1) Hospede esta pasta em HTTPS (escolha uma opção):
+   • GitHub Pages: crie um repositório, envie todos os arquivos desta pasta,
+     vá em Settings → Pages → Branch: main / root → Save.
+     Endereço: https://SEU-USUARIO.github.io/NOME-DO-REPO/
+   • Netlify Drop: acesse app.netlify.com/drop e arraste a pasta.
+
+2) No iPhone, abra o endereço no SAFARI → Compartilhar ⬆︎ → "Adicionar à Tela de Início".
+3) Abra pelo ícone uma vez com internet. Depois disso funciona off-line.
+
+Voz melhor (off-line): Ajustes → Acessibilidade → Conteúdo Falado → Vozes → Francês
+→ baixe "Thomas (Aprimorada)" ou "Amélie (Aprimorada)".
+
+Modo "Fale e pontue": usa o ditado da Apple (precisa de internet e Ditado ativado em
+Ajustes → Geral → Teclado). Sem isso, o app grava sua voz para comparar com o original.
+
+Backup: Ajustes do app → Copiar backup / Restaurar.
+Para atualizar o app no futuro, troque o arquivo e mude 'frances-v1' em sw.js para 'frances-v2'.
